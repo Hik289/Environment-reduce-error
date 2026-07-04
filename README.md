@@ -20,10 +20,14 @@
 </div>
 
 <p align="center">
-  <img src="assets/envprobe_intuition.png" width="96%" alt="EnvProbe intuition: closed-loop environment probing reduces long-horizon belief hallucination under a shared action budget.">
+  <img src="assets/fig_pipeline.png" width="96%" alt="EnvProbe pipeline: an LLM agent scores belief fields, queries a Probe API, and writes observed values back before acting.">
 </p>
 
-This repository contains the official code for **Ask the World Before Acting: Budgeted Environment Probing for World-Model Calibration**. The project studies environment probing as a control problem in long-horizon LLM agents: when an agent's internal world model may be stale, uncertain, or hallucinated, should it spend the next step acting, or should it first ask the environment for evidence?
+<p align="center">
+  <em>EnvProbe closes the loop between an LLM agent's belief table and the environment: risky or stale fields are scored, checked through a Probe API, and written back before the next action.</em>
+</p>
+
+This repository contains the official code for **Ask the World Before Acting: Budgeted Environment Probing for World-Model Calibration**. The project studies environment probing as a control problem in long-horizon LLM agents: when an agent's internal world model may be stale, uncertain, or hallucinated, EnvProbe decides whether to act immediately or first ask the environment for targeted evidence.
 
 The benchmark treats probe actions as costly. A probe improves belief calibration, but it consumes the same finite horizon as task actions. This makes hallucination reduction a budgeted decision rather than a free retrieval call.
 
@@ -146,7 +150,7 @@ Each run produces step-level JSONL logs, episode-level metrics, error logs, and 
 ```text
 envprobe/
 |-- assets/
-|   `-- envprobe_intuition.png
+|   `-- fig_pipeline.png
 |-- examples/
 |   |-- reproduce_main.sh
 |   `-- smoke_test.sh
