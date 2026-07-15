@@ -9,12 +9,9 @@
 </p>
 
 <p>
-  <a href="https://arxiv.org/abs/2606.31422"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2606.31422-b31b1b.svg"></a>
-  <a href="https://arxiv.org/pdf/2606.31422"><img alt="PDF" src="https://img.shields.io/badge/PDF-arXiv-b31b1b.svg"></a>
-  <a href="https://doi.org/10.48550/arXiv.2606.31422"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.48550%2FarXiv.2606.31422-blue.svg"></a>
-  <a href="https://github.com/Hik289/Environment-reduce-error"><img alt="Code" src="https://img.shields.io/badge/Code-GitHub-black.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
-  <a href="requirements.txt"><img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-blue.svg"></a>
+  <a href="https://arxiv.org/abs/2606.31422"><img src="https://img.shields.io/badge/arXiv-2606.31422-b31b1b.svg" alt="arXiv"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg" alt="Python 3.9+"></a>
 </p>
 
 </div>
