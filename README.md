@@ -28,7 +28,13 @@ This repository contains the official code for **Ask the World Before Acting: Bu
 
 The benchmark treats probe actions as costly. A probe improves belief calibration, but it consumes the same finite horizon as task actions. This makes hallucination reduction a budgeted decision rather than a free retrieval call.
 
-## Highlights
+## At a Glance
+
+- **Research question.** When should a long-horizon agent spend budget probing the environment before acting?
+- **Core idea.** EnvProbe frames environment queries as costly control actions that trade horizon budget for calibrated world-model belief.
+- **What is included.** Probe policies, oracle baselines, stress registries, benchmark cells, smoke checks, and figure-generation scripts.
+
+## Key Contributions
 
 - **Closed-loop belief calibration.** Agents maintain structured beliefs and can issue local probes against the environment state while planning.
 - **Budget-aware probe selection.** `envprobe_simple` scores candidate beliefs using criticality, staleness, uncertainty, and dependency role.
@@ -142,7 +148,7 @@ python -m src.scripts.run_main \
 
 Each run produces step-level JSONL logs, episode-level metrics, error logs, and checkpoint files under `experiments/`.
 
-## Repository Layout
+## Repository Structure
 
 ```text
 envprobe/
