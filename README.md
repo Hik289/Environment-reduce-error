@@ -180,6 +180,10 @@ To add a new probing method, subclass `src.methods.base.Method` and implement `d
 
 To add a new metric, extend `src.metrics.scorer.score_step` or `src.metrics.scorer.score_episode` and include the field in the JSONL record.
 
+## Reviewer Guide
+
+For a reviewer-oriented map of smoke checks, paper-scale entry points, data boundaries, and reporting metadata, see [Artifact Guide](docs/ARTIFACT.md).
+
 ## Artifact Checklist
 
 - **Code release.** Core implementations, configuration files, and reproduction entry points are versioned in this repository.
