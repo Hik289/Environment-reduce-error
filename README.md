@@ -5,7 +5,7 @@
 <p><b>Budgeted Environment Probing for World-Model Calibration</b></p>
 
 <p>
-  Xinyuan Song &nbsp;&middot;&nbsp; Zekun Cai
+  Anonymous Authors
 </p>
 
 <p>
@@ -196,7 +196,7 @@ For a reviewer-oriented map of smoke checks, paper-scale entry points, data boun
 ```bibtex
 @misc{song2026askworldactingbudgeted,
   title={Ask the World Before Acting: Budgeted Environment Probing for World-Model Calibration},
-  author={Xinyuan Song and Zekun Cai},
+  author={Anonymous Authors},
   year={2026},
   eprint={2606.31422},
   archivePrefix={arXiv},
