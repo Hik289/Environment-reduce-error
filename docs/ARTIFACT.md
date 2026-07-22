@@ -1,8 +1,8 @@
 # Artifact Guide
 
-This guide maps the public `Environment-reduce-error` repository to a reviewer-friendly artifact workflow for `Ask the World Before Acting`. It is meant to make the release easier to inspect in the style of ICML, ICLR, NeurIPS, and similar artifact-review processes.
+Operational notes for reproducing `Ask the World Before Acting` from the public `Environment-reduce-error` repository.
 
-## What To Inspect First
+## Review Path
 
 - `src/`: Core source code and reusable implementations.
 - `examples/`: Small runnable examples and smoke-test entry points.
@@ -12,9 +12,9 @@ This guide maps the public `Environment-reduce-error` repository to a reviewer-f
 
 - `requirements.txt`: Primary Python dependency list.
 
-## Minimal Verification
+## Smoke Checks
 
-Run these checks in a fresh environment before launching expensive jobs:
+Run these checks before long jobs:
 
 ```bash
 python -m compileall -q .
@@ -23,9 +23,9 @@ bash examples/smoke_test.sh
 python src/scripts/run_smoke.py
 ```
 
-## Reproduction And Analysis Entry Points
+## Reproduction Entry Points
 
-These are the main tracked files to inspect for paper-scale or benchmark-scale reproduction. Some require arguments, credentials, downloaded benchmarks, or local data paths described in the README.
+Main tracked entry points for paper-scale or benchmark-scale runs:
 
 - `bash examples/reproduce_main.sh`
 
@@ -33,14 +33,14 @@ These are the main tracked files to inspect for paper-scale or benchmark-scale r
 
 - `assets/fig_pipeline.png`
 
-## Data, Credentials, And Generated Outputs
+## Data And Outputs
 
 - API-backed runs should read credentials from environment variables or local `.env` files only; never commit real keys or provider-specific secrets.
 - Record provider endpoint, model/deployment name, sampling parameters, and execution date for every API-backed table or figure.
 - Treat generated JSONL files, logs, caches, model checkpoints, and benchmark downloads as local artifacts unless explicitly tracked as fixtures.
 - For stochastic experiments, record seeds, task counts, dataset splits, and the exact git commit used for the run.
 
-## Reviewer Reporting Checklist
+## Reporting Checklist
 
 - `git rev-parse HEAD`
 - Python version and dependency-install command
