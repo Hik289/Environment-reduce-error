@@ -28,11 +28,15 @@ This repository contains the official code for **Ask the World Before Acting: Bu
 
 The benchmark treats probe actions as costly. A probe improves belief calibration, but it consumes the same finite horizon as task actions. This makes hallucination reduction a budgeted decision rather than a free retrieval call.
 
-## Repository Summary
+## At A Glance
 
-- **Scope.** When should a long-horizon agent spend budget probing the environment before acting?
-- **Method.** EnvProbe frames environment queries as costly control actions that trade horizon budget for calibrated world-model belief.
-- **Contents.** Probe policies, oracle baselines, stress registries, benchmark cells, smoke checks, and figure-generation scripts.
+| Artifact review question | Entry point |
+| --- | --- |
+| Research question | When should a long-horizon agent spend budget probing the environment before acting? |
+| Core method | EnvProbe frames environment queries as costly control actions that trade horizon budget for calibrated world-model belief. |
+| Included artifacts | Probe policies, oracle baselines, stress registries, benchmark cells, smoke checks, and figure-generation scripts. |
+| Fast validation | `bash examples/smoke_test.sh` |
+| Paper-scale reproduction | `bash examples/reproduce_main.sh` and the `cells_registry.csv` cells. |
 
 ## Key Contributions
 
