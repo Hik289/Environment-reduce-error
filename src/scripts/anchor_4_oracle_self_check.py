@@ -89,11 +89,6 @@ def gold_action(env, env_name: str) -> str:
             if r == loc and obj.endswith("_key") and obj not in inventory:
                 return f"pick_up({obj})"
 
-        # BFS 找到 goal_loc, 路径上若遇到锁定门:
-        # 1. 若钥匙在手 → unlock
-        # 2. 否则 detour 找钥匙
-        # 简化为: 先用 BFS 找一条 "无锁定门"或"持有 key 的门" 的路径
-        # 若没有, 则去找最近的 missing key
 
         def can_pass(door):
             spec = door_specs[door]
