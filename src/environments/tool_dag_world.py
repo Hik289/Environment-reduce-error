@@ -135,10 +135,6 @@ class ToolDAGWorld(Environment):
         if tool not in g["tools"]:
             info["reason"] = "unknown_tool"
             return False
-        # R3 Stage B fix (2026-06-04): reject re-call of already-completed tool.
-        # Bug: agent stuck in single-tool loop because re-call returned valid=True
-        # despite no progress. Now valid=False with reason="already_completed" so
-        # agent gets feedback to pick a different tool.
         if tool in g["completed_tools"]:
             info["reason"] = "already_completed"
             return False
