@@ -200,7 +200,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 ```bibtex
 @misc{song2026askworldactingbudgeted,
   title={Ask the World Before Acting: Budgeted Environment Probing for World-Model Calibration},
-  author={Anonymous Authors},
+  author={Xinyuan Song},
   year={2026},
   eprint={2606.31422},
   archivePrefix={arXiv},
