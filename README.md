@@ -2,7 +2,7 @@
 
 <h1>Ask the World Before Acting</h1>
 
-<p><b>Budgeted Environment Probing for World-Model Calibration</b></p>
+<h3>Budgeted Environment Probing for World-Model Calibration</h3>
 
 <p>
   Anonymous Authors
@@ -14,6 +14,15 @@
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg" alt="Python 3.9+"></a>
 </p>
 
+<p align="center">
+  <a href="#-key-contributions"><b>Key Contributions</b></a> &nbsp;·&nbsp;
+  <a href="#-method"><b>Method</b></a> &nbsp;·&nbsp;
+  <a href="#-benchmark"><b>Benchmark</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-reproducing-results"><b>Reproducing Results</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
 </div>
 
 <p align="center">
@@ -21,24 +30,24 @@
 </p>
 
 <p align="center">
-  <em>EnvProbe closes the loop between an LLM agent's belief table and the environment: risky or stale fields are scored, checked by probing the environment, and written back before the next action.</em>
+  <sub><em>EnvProbe closes the loop between an LLM agent's belief table and the environment: risky or stale fields are scored, checked by probing the environment, and written back before the next action.</em></sub>
 </p>
 
 This repository contains the official code for **Ask the World Before Acting: Budgeted Environment Probing for World-Model Calibration**. The project studies environment probing as a control problem in long-horizon LLM agents: when an agent's internal world model may be stale, uncertain, or hallucinated, EnvProbe decides whether to act immediately or first ask the environment for targeted evidence.
 
 The benchmark treats probe actions as costly. A probe improves belief calibration, but it consumes the same finite horizon as task actions. This makes hallucination reduction a budgeted decision rather than a free retrieval call.
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | When should a long-horizon agent spend budget probing the environment before acting? |
-| Core method | EnvProbe frames environment queries as costly control actions that trade horizon budget for calibrated world-model belief. |
-| Included artifacts | Probe policies, oracle baselines, stress registries, benchmark cells, smoke checks, and figure-generation scripts. |
-| Fast validation | `bash examples/smoke_test.sh` |
-| Paper-scale reproduction | `bash examples/reproduce_main.sh` and the `cells_registry.csv` cells. |
+| :-- | :-- |
+| **Research question** | When should a long-horizon agent spend budget probing the environment before acting? |
+| **Core method** | EnvProbe frames environment queries as costly control actions that trade horizon budget for calibrated world-model belief. |
+| **Included artifacts** | Probe policies, oracle baselines, stress registries, benchmark cells, smoke checks, and figure-generation scripts. |
+| **Fast validation** | `bash examples/smoke_test.sh` |
+| **Paper-scale reproduction** | `bash examples/reproduce_main.sh` and the `cells_registry.csv` cells. |
 
-## Key Contributions
+## ✨ Key Contributions
 
 - **Closed-loop belief calibration.** Agents maintain structured beliefs and can issue local probes against the environment state while planning.
 - **Budget-aware probe selection.** `envprobe_simple` scores candidate beliefs using criticality, staleness, uncertainty, and dependency role.
@@ -46,7 +55,7 @@ The benchmark treats probe actions as costly. A probe improves belief calibratio
 - **Paper-scale registry.** `cells_registry.csv` defines paired seeds, stress regimes, method roles, and reproduction layers.
 - **Main reported finding.** The 4D score improves belief accuracy by **+11.76 pp** over Periodic-Probe on the Stage-D setting, while revealing an accuracy/success Pareto trade-off on long-chain procedural tasks.
 
-## Method
+## 🧩 Method
 
 EnvProbe selects which belief field to verify by scoring each candidate belief:
 
@@ -66,20 +75,20 @@ The key implementation lives in:
 - `src/environments/` for the three simulated worlds.
 - `src/metrics/scorer.py` for belief accuracy, dependency accuracy, self-check, and task success metrics.
 
-## Benchmark
+## 🌍 Benchmark
 
 | Environment | Belief regime | Task family | Horizon |
-| --- | --- | --- | --- |
+| :-- | :-- | :-- | :-: |
 | `ObjectStateWorld` | Spatial state | Find and pick up a goal object in a locked-room world. | 30 |
 | `GraphNavWorld` | Spatial graph | Navigate to a target node through locked edges and keys. | 30 |
 | `ToolDAGWorld` | Procedural dependencies | Execute a chain of tools to derive a target variable. | 30 |
 
 All worlds expose the same environment interface: `reset`, `step_task_action`, `step_probe_action`, `get_observation`, `get_gold_state`, `available_task_actions`, and `available_probe_actions`.
 
-## Methods
+## 🧭 Methods
 
 | Method | Probe policy |
-| --- | --- |
+| :-- | :-- |
 | `no_probe` | Always acts; never queries the environment. |
 | `random_probe` | Randomly probes a valid probe target. |
 | `periodic_probe` | Probes every fixed interval. |
@@ -91,7 +100,7 @@ All worlds expose the same environment interface: `reset`, `step_task_action`, `
 | `oracle_probe` | Selects the belief with the largest belief-vs-gold mismatch. |
 | `oracle_task_weighted` | Oracle variant weighted by task progress. |
 
-## Quick Start
+## 🚀 Quick Start
 
 ```bash
 cd envprobe
@@ -122,7 +131,7 @@ python -m src.scripts.run_smoke \
 
 Outputs are written to `experiments/`.
 
-## Reproducing Results
+## 🧪 Reproducing Results
 
 The registry file defines each experimental cell, including environment, stress regime, method, seed range, and role.
 
@@ -152,7 +161,7 @@ python -m src.scripts.run_main \
 
 Each run produces step-level JSONL logs, episode-level metrics, error logs, and checkpoint files under `experiments/`.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 envprobe/
@@ -176,7 +185,7 @@ envprobe/
 `-- README.md
 ```
 
-## Extending EnvProbe
+## 🔌 Extending EnvProbe
 
 To add a new world, subclass `src.environments.base.Environment` and implement the task action, probe action, observation, and gold-state methods.
 
@@ -184,18 +193,18 @@ To add a new probing method, subclass `src.methods.base.Method` and implement `d
 
 To add a new metric, extend `src.metrics.scorer.score_step` or `src.metrics.scorer.score_episode` and include the field in the JSONL record.
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{song2026askworldactingbudgeted,
@@ -209,6 +218,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 This project is released under the MIT License. See `LICENSE`.
