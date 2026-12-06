@@ -17,7 +17,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/fig_pipeline.png" width="96%" alt="EnvProbe overview: the agent ranks belief fields, decides whether a probe is warranted, reads the selected field from the environment, corrects its belief table, and replans.">
+  <a href="assets/fig_overview.pdf"><img src="assets/fig_overview.svg" width="96%" alt="EnvProbe overview: the agent ranks belief fields, decides whether a probe is warranted, reads the selected field from the environment, corrects its belief table, and replans."></a>
 </p>
 
 <p align="center">
@@ -157,7 +157,8 @@ Each run produces step-level JSONL logs, episode-level metrics, error logs, and 
 ```text
 envprobe/
 |-- assets/
-|   `-- fig_pipeline.png
+|   |-- fig_overview.pdf
+|   `-- fig_overview.svg
 |-- examples/
 |   |-- reproduce_main.sh
 |   `-- smoke_test.sh
